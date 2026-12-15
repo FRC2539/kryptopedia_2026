@@ -14,7 +14,7 @@ team = Team.find_or_create_by!(number: 2539)
   Device.find_or_create_by!(name: device_name, owner: team)
 end
 
-event = ScoutedEvent.find_or_create_by!(name: 'Test Event', code: "TEST2026", test: true, owner: team)
+event = ScoutedEvent.find_or_create_by!(name: 'Test Event', code: "mrcmp", start_date: 1.day.ago.to_date, end_date: 1.day.from_now.to_date, test: true, owner: team)
 
 event.teams << Team.find_or_create_by!(number: 2539)
 event.teams << Team.find_or_create_by!(number: 1678)

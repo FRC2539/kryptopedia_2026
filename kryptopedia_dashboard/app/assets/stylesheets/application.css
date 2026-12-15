@@ -40,3 +40,28 @@ p {
 textarea {
     field-sizing: content; /*doesnt work everywhere:( going to need a better solution*/
 }
+
+.hidden {
+    display: none;
+}
+
+.small-note {
+    font-size: 0.8em;
+    color: #555;
+}
+
+.separated-actions {
+    border-style: dashed;
+    border-width: 1px;
+    width: fit-content;
+    padding: 5px;
+    margin: 10px 0;
+}
+
+.inline {
+    display: inline-block;
+}
+
+.bold {
+    font-weight: bold;
+}

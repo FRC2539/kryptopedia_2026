@@ -29,23 +29,26 @@ class ScoutedEvent < ApplicationRecord
   include Hashid::Rails
 
   belongs_to :owner, class_name: "Team", foreign_key: "team_id"
-  has_many :scouted_event_teams
+  has_many :scouted_event_teams, dependent: :delete_all # bypasses "soft delete"
   has_many :teams,
            -> { where(scouted_event_teams: { deleted_at: nil }) },
            through: :scouted_event_teams,
            before_add: :revive_or_create_join,
            before_remove: :soft_remove_team_from_event
-  has_many :scouting_data_items
-  has_many :matches
-  has_many :preloaded_flags
+  has_many :scouting_data_items, dependent: :delete_all
+  has_many :matches, dependent: :destroy
+  has_many :preloaded_flags, dependent: :delete_all
   has_many :exports, class_name: "ScoutedEventExport", dependent: :destroy
 
   validates :name, presence: true, uniqueness: { scope: :team_id }
   validates :start_date, presence: true
   validates :end_date, presence: true
   validate :start_date_before_end_date
-  validates :code, presence: true, uniqueness: { scope: :team_id }
+  validates :code, presence: true, uniqueness: { scope: :team_id }, format: { with: /\A[a-z]+\z/, message: "only allows lowercase letters!" } # TODO: should be unique within season
   validates :test, inclusion: [true, false]
+  validates :tba_sync, inclusion: [true, false]
+
+  attribute :tba_sync, default: true
 
   normalizes :min_app_version, :max_app_version, with: -> { it.presence }
 
@@ -112,6 +115,8 @@ class ScoutedEvent < ApplicationRecord
   private
 
   def start_date_before_end_date
+    return true if start_date.nil? || end_date.nil?
+
     if start_date < end_date
       true
     else

@@ -25,7 +25,7 @@ class PreloadedFlagsController < ApplicationController
 
   def destroy
     @flag = @scouted_event.preloaded_flags.find(params[:id])
-    @flag.destroy
+    @flag.soft_delete
     redirect_to team_scouted_event_preloaded_flags_path(@scouted_event), notice: "Flag removed!"
   end
 

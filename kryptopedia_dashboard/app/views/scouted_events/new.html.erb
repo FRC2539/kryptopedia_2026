@@ -1,0 +1,49 @@
+<%= form_with model: @scouted_event, url: team_scouted_events_path do |f| %>
+  <% @scouted_event.errors.full_messages.each do |message| %>
+    <div class="alert alert-error">
+      <%= message %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :code %>
+    <%= f.text_field :code %>
+  </div>
+
+  <div>
+    <%= f.label :test, "Test event" %>
+    <%= f.check_box :test %>
+    <p class="inline small-note bold">👈 always mark test events properly so you can delete them later!</p>
+  </div>
+
+  <div data-controller="inverse-form-reveal">
+    <div>
+      <label>
+        <%= f.label :tba_sync, "TBA Sync" %>
+        <%= f.check_box :tba_sync, data: { "inverse-form-reveal-target": "input", "action": "change->inverse-form-reveal#toggle" } %>
+      </label>
+      <p class="small-note">Events linked to TBA sync must be in the <%= Date.current.year %> season</p>
+    </div>
+
+    <div data-inverse-form-reveal-target="form">
+      <p class="small-note">Manually provide event name & date range:</p>
+      <div>
+        <%= f.label :name %>
+        <%= f.text_field :name %>
+      </div>
+      <div>
+        <%= f.label :start_date %>
+        <%= f.date_field :start_date %>
+      </div>
+      <div>
+        <%= f.label :end_date %>
+        <%= f.date_field :end_date %>
+      </div>
+    </div>
+  </div>
+
+
+  <div>
+    <%= f.submit "Create", data: { turbo_confirm: "double checked everything? triple, even?" } %>
+  </div>
+<% end %>

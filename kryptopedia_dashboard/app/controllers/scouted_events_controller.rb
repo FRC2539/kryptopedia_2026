@@ -1,14 +1,64 @@
 class ScoutedEventsController < ApplicationController
   include TeamConcern
   before_action :restrict_to_team_admin, except: [:schedule]
-  before_action :set_scouted_event, except: [:index, :edit, :update]
+  before_action :set_scouted_event, except: [:index, :new, :create, :edit, :update, :destroy]
 
-  # doesnt make any sense idk why i have to do this something with the concerns
-  layout "scouted_events", except: :index
-  layout "teams", only: :index
+  layout "teams", only: [:index, :new, :create]
 
   def index
     @scouted_events = @team.scouted_events
+  end
+
+  def new
+    @scouted_event = @team.scouted_events.new
+  end
+
+  def create
+    @scouted_event = @team.scouted_events.new(new_scouted_event_params)
+
+    if @scouted_event.tba_sync
+      begin
+        tba_event_data = TBAService.event_info(Date.current.year, @scouted_event.code)
+      rescue Faraday::ResourceNotFound
+        @scouted_event.errors.add(:code, "is invalid or not found on The Blue Alliance")
+        render :new, status: :unprocessable_entity and return
+      end
+    end
+
+    if tba_event_data.present?
+      @scouted_event.name = tba_event_data["name"]
+      @scouted_event.start_date = tba_event_data["start_date"]
+      @scouted_event.end_date = tba_event_data["end_date"]
+
+      if @scouted_event.name.include? "presented by"
+        @scouted_event.name = @scouted_event.name.split("presented by").first.strip
+      end
+
+      if @scouted_event.name.ends_with? "District Championship"
+        # TODO can cause problems with importing multiple championships. resolve after multiple years finished
+        @scouted_event.name = "District Championship"
+      end
+      if @scouted_event.name.match?(/.+ District .+ Event$/)
+        @scouted_event.name = @scouted_event.name.sub(/.+ District (.+) Event$/, '\1')
+      end
+    end
+
+    if @scouted_event.save
+      redirect_to edit_team_scouted_event_path(@team, @scouted_event), notice: "Scouted event created successfully."
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    @scouted_event = @team.scouted_events.find_by_hashid!(params[:id])
+
+    if @scouted_event.test?
+      @scouted_event.destroy!
+      redirect_to team_scouted_events_path(@team), notice: "bye scouted event :("
+    else
+      redirect_to team_scouted_events_path(@team), alert: "Cannot delete a real scouted event."
+    end
   end
 
   def edit
@@ -60,6 +110,10 @@ class ScoutedEventsController < ApplicationController
   end
 
   private
+
+  def new_scouted_event_params
+    params.require(:scouted_event).permit(:name, :test, :code, :start_date, :end_date, :tba_sync)
+  end
 
   def scouted_event_params
     params.require(:scouted_event).permit(:name, :code, :start_date, :end_date, :tba_sync, :min_app_version, :max_app_version)

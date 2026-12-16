@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:kryptopedia/models/scouted_match.dart';
-import 'package:kryptopedia/models/team_insights_record.dart';
 import 'package:kryptopedia/models/teaminfosummary.dart';
 import 'package:kryptopedia/util/db/team_insights.dart';
 import 'package:kryptopedia/widgets/predictions/1_overview.dart';

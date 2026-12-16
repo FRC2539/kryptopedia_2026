@@ -44,13 +44,14 @@ class ScoutedEvent < ApplicationRecord
   validates :start_date, presence: true
   validates :end_date, presence: true
   validate :start_date_before_end_date
-  validates :code, presence: true, uniqueness: { scope: :team_id }, format: { with: /\A[a-z]+\z/, message: "only allows lowercase letters!" } # TODO: should be unique within season
+  validates :code, presence: { message: "is required with TBA sync enabled" }, if: :tba_sync?
+  validates :code, uniqueness: { scope: :team_id }, format: { with: /\A[a-z]+\z/, message: "only allows lowercase letters!", allow_blank: true }
   validates :test, inclusion: [true, false]
   validates :tba_sync, inclusion: [true, false]
 
   attribute :tba_sync, default: true
 
-  normalizes :min_app_version, :max_app_version, with: -> { it.presence }
+  normalizes :min_app_version, :max_app_version, :code, with: -> { it.presence }
 
   def season
     Season.new(start_date.year)

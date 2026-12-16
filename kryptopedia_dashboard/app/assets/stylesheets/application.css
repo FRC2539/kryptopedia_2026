@@ -62,6 +62,12 @@ textarea {
     display: inline-block;
 }
 
+.inline-children {
+    display: inline-flex;
+    gap: 10px;
+    width: fit-content;
+}
+
 .bold {
     font-weight: bold;
 }

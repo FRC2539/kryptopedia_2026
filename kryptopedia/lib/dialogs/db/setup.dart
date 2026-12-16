@@ -55,7 +55,7 @@ class _EventSetupDialogState extends State<EventSetupDialog>
         children: [
           widget.authOnly
               ? Text(
-                  "The event configuration will be replaced.\nEmergency use only and only if you know what you're doing!",
+                  "The event configuration will be replaced.\nEmergency use only, and only if you know what you're doing!",
                 )
               : Text(
                   "The event configuration is missing. Please initialize one:",
@@ -188,8 +188,6 @@ class _TeamDeviceFormState extends State<TeamDeviceForm> {
 
     Event eventData = Event(
       event!["name"],
-      event!["code"],
-      event!["year"],
       serverURL,
       token,
       teamNumber,
@@ -256,24 +254,6 @@ class _TeamDeviceFormState extends State<TeamDeviceForm> {
         spacing: 8,
         children: [
           TextFormField(
-            decoration: const InputDecoration(label: Text("Team #")),
-            keyboardType: TextInputType.number,
-            inputFormatters: [
-              FilteringTextInputFormatter.digitsOnly,
-              LengthLimitingTextInputFormatter(5),
-            ],
-            initialValue: teamNumber.toString(),
-            onChanged: (v) => teamNumber = int.tryParse(v) ?? 0,
-            autovalidateMode: AutovalidateMode.onUnfocus,
-            validator: (String? value) {
-              if (value == null || value.isEmpty) {
-                return 'must be present';
-              }
-              apiDataChanged();
-              return null;
-            },
-          ),
-          TextFormField(
             decoration: InputDecoration(
               label: Text("Server URL"),
               errorText: apiError,
@@ -295,6 +275,25 @@ class _TeamDeviceFormState extends State<TeamDeviceForm> {
               return null;
             },
           ),
+          TextFormField(
+            decoration: const InputDecoration(label: Text("Team #")),
+            keyboardType: TextInputType.number,
+            inputFormatters: [
+              FilteringTextInputFormatter.digitsOnly,
+              LengthLimitingTextInputFormatter(5),
+            ],
+            initialValue: teamNumber.toString(),
+            onChanged: (v) => teamNumber = int.tryParse(v) ?? 0,
+            autovalidateMode: AutovalidateMode.onUnfocus,
+            validator: (String? value) {
+              if (value == null || value.isEmpty) {
+                return 'must be present';
+              }
+              apiDataChanged();
+              return null;
+            },
+          ),
+          
 
           DropdownButtonFormField(
             decoration: InputDecoration(label: Text("Event")),
@@ -365,16 +364,7 @@ class _TestDataFormState extends State<TestDataForm> {
     }
     _formKey.currentState!.save();
 
-    Event event = Event(
-      "Hatboro Horsham",
-      "PAHAT",
-      DateTime.now().year,
-      null,
-      null,
-      teamNumber,
-      0,
-      null,
-    );
+    Event event = Event("Hatboro Horsham", null, null, teamNumber, 0, null);
 
     DbEvents dbEvents = DbEvents();
     await dbEvents.upsertEvent(event);

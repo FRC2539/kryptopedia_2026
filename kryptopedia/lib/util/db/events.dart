@@ -13,9 +13,7 @@ class DbEvents {
     await db.execute(
       "CREATE TABLE ${Event.tableName}("
       "${Event.idKey} INTEGER PRIMARY KEY, "
-      "${Event.codeKey} TEXT NOT NULL, "
       "${Event.nameKey} TEXT NOT NULL, "
-      "${Event.yearKey} INTEGER NOT NULL, "
       "${Event.serverURLKey} TEXT, "
       "${Event.authTokenKey} TEXT, "
       "${Event.teamNumberKey} INTEGER NOT NULL, "

@@ -2,9 +2,7 @@ import 'dart:convert';
 
 class Event {
   int id = 0;
-  String code;
   String name;
-  int year;
   String? serverURL;
   String? authToken;
   int teamNumber;
@@ -39,9 +37,7 @@ class Event {
 
   static const String tableName = "events";
   static const String idKey = "id";
-  static const String codeKey = "code";
   static const String nameKey = "name";
-  static const String yearKey = "year";
   static const String serverURLKey = "server_URL";
   static const String authTokenKey = "auth_token";
   static const String teamNumberKey = "team_number";
@@ -53,8 +49,6 @@ class Event {
 
   Event(
     this.name,
-    this.code,
-    this.year,
     this.serverURL,
     this.authToken,
     this.teamNumber,
@@ -67,9 +61,7 @@ class Event {
   Map<String, dynamic> toMap() {
     return {
       idKey: id,
-      codeKey: code,
       nameKey: name,
-      yearKey: year,
       serverURLKey: serverURL,
       authTokenKey: authToken,
       teamNumberKey: teamNumber,
@@ -83,9 +75,7 @@ class Event {
 
   Event.fromMap(Map<String, dynamic> map)
     : id = map[idKey],
-      code = map[codeKey],
       name = map[nameKey],
-      year = map[yearKey],
       serverURL = map[serverURLKey],
       authToken = map[authTokenKey],
       teamNumber = map[teamNumberKey],

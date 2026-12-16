@@ -6,13 +6,17 @@ class DeviceApiController < ApplicationController
   skip_before_action :verify_authenticity_token
 
   def preauth_info
-    @events = @team.scouted_events
+    current_version = Gem::Version.new(@app_version)
 
+    @events = @team.scouted_events
     @events = @events.select do |event|
-      current_version = Gem::Version.new(@app_version)
       (event.min_app_version.nil? || current_version >= Gem::Version.new(event.min_app_version)) &&
         (event.max_app_version.nil? || current_version <= Gem::Version.new(event.max_app_version))
     end
+
+    # backwards compatibility! old versions expect these, new ones don't care
+    @needs_year_and_code = current_version <= Gem::Version.new("2026.0.13")
+
     @devices = @team.devices
   end
 

@@ -5,27 +5,29 @@
     </div>
   <% end %>
 
-  <div>
-    <%= f.label :code %>
-    <%= f.text_field :code %>
+  <div data-controller="hand-pointing" data-action="resize@window->hand-pointing#update">
+    <%= f.label :test, "Test/training event" %>
+    <%= f.check_box :test, data: { "hand-pointing-target": "neighbor" } %>
+    <div class="inline-children small-note bold">
+      <p data-hand-pointing-target="pointer"></p>
+      <p>always mark test events properly so you can delete them later!</p></div>
   </div>
 
-  <div>
-    <%= f.label :test, "Test event" %>
-    <%= f.check_box :test %>
-    <p class="inline small-note bold">👈 always mark test events properly so you can delete them later!</p>
-  </div>
-
-  <div data-controller="inverse-form-reveal">
+  <div data-controller="revealer">
     <div>
       <label>
         <%= f.label :tba_sync, "TBA Sync" %>
-        <%= f.check_box :tba_sync, data: { "inverse-form-reveal-target": "input", "action": "change->inverse-form-reveal#toggle" } %>
+        <%= f.check_box :tba_sync, data: { "revealer-target": "input", "action": "change->revealer#toggle" } %>
       </label>
-      <p class="small-note">Events linked to TBA sync must be in the <%= Date.current.year %> season</p>
     </div>
 
-    <div data-inverse-form-reveal-target="form">
+    <div data-revealer-target="reveal">
+      <p class="small-note">Events linked to TBA sync must be in the <%= Date.current.year %> season</p>
+      <%= f.label :code %>
+      <%= f.text_field :code %>
+    </div>
+
+    <div data-revealer-target="hide">
       <p class="small-note">Manually provide event name & date range:</p>
       <div>
         <%= f.label :name %>

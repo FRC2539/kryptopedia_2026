@@ -13,21 +13,21 @@
       <p>always mark test events properly so you can delete them later!</p></div>
   </div>
 
-  <div data-controller="revealer">
+  <div data-controller="revealer-checkbox">
     <div>
       <label>
         <%= f.label :tba_sync, "TBA Sync" %>
-        <%= f.check_box :tba_sync, data: { "revealer-target": "input", "action": "change->revealer#toggle" } %>
+        <%= f.check_box :tba_sync, data: { "revealer-checkbox-target": "input", "action": "change->revealer-checkbox#toggle" } %>
       </label>
     </div>
 
-    <div data-revealer-target="reveal">
+    <div data-revealer-checkbox-target="reveal">
       <p class="small-note">Events linked to TBA sync must be in the <%= Date.current.year %> season</p>
       <%= f.label :code %>
       <%= f.text_field :code %>
     </div>
 
-    <div data-revealer-target="hide">
+    <div data-revealer-checkbox-target="hide">
       <p class="small-note">Manually provide event name & date range:</p>
       <div>
         <%= f.label :name %>

@@ -29,7 +29,7 @@ body {
     background-color: darkgreen;
 }
 
-p {
+p, h2, h3, h4, h5 {
     margin: 0;
 }
 
@@ -50,14 +50,6 @@ textarea {
     color: #555;
 }
 
-.separated-actions {
-    border-style: dashed;
-    border-width: 1px;
-    width: fit-content;
-    padding: 5px;
-    margin: 10px 0;
-}
-
 .inline {
     display: inline-block;
 }
@@ -70,4 +62,8 @@ textarea {
 
 .bold {
     font-weight: bold;
+}
+
+.notbold {
+    font-weight: normal;
 }

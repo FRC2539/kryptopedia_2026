@@ -110,3 +110,35 @@
 
     }
 }
+
+.sms-alert-instructions {
+    max-width: 47rem;
+    border-style: dashed;
+    border-width: 1px;
+    width: fit-content;
+    padding: 25px;
+    margin: 10px 0;
+
+    .disclaimer {
+        margin: 0.5rem 0 0 0;
+    }
+
+    .header {
+        font-weight: 400;
+        line-height: 1rem; /* will only apply to description */
+
+        .cta {
+            line-height: 1.5rem;
+            font-size: 1.25rem;
+        }
+
+        .phone {
+            display: inline-block;
+        }
+
+        .description {
+            font-size: 0.8rem;
+        }
+    }
+
+}

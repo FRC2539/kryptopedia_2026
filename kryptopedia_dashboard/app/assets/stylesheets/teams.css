@@ -142,3 +142,20 @@
     }
 
 }
+
+.events-index-season-switcher {
+    margin-bottom: 20px;
+
+    .season {
+        margin-right: 10px;
+        border: 1px solid #0066B3;
+        border-radius: 5px;
+        padding: 5px 10px;
+        text-decoration: none;
+    }
+
+    .selected {
+        background-color: #0066B3;
+        color: white;
+    }
+}

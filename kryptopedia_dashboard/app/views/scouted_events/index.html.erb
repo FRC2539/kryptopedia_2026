@@ -1,2 +1,11 @@
+<% unless @seasons.length < 2 %>
+  <div class="events-index-season-switcher">
+    <% @seasons.each do |season| %>
+      <%= link_to "#{season.year}#{" - " + season.game_name if season.game_name.present? and season == @selected_season}",
+                  team_scouted_events_path(@team, season: season.year), class: "season #{'selected' if season == @selected_season}" %>
+    <% end %>
+  </div>
+<% end %>
+
 <%= link_to "Add event", new_team_scouted_event_path %>
 <%= render @scouted_events %>

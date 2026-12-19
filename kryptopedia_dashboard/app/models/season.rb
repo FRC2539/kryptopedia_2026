@@ -15,6 +15,17 @@ class Season
   end
 
   def game_name
-    long_game_name&.split(/ presented by /i)&.first&.delete_suffix("™")
+    long_game_name&.split(/ presented by /i)&.first&.delete_suffix("™").delete_suffix("℠")
+  end
+
+  # crazy witchcraft
+  def ==(other)
+    other.is_a?(Season) && year == other.year
+  end
+
+  alias_method :eql?, :==
+
+  def hash
+    year.hash
   end
 end

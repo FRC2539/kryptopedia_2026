@@ -28,7 +28,7 @@ Rails.application.routes.draw do
     post "session-requests/:id/approve" => "session_requests#approve", as: :approve_session_request
     delete "session-requests/:id" => "session_requests#destroy", as: :destroy_session_request
 
-    resources :scouted_events do
+    resources :scouted_events, path: "events" do
       resources :matches
       post "matches/download-from-tba" => "matches#download_matches_from_tba", as: :download_matches_from_tba
 

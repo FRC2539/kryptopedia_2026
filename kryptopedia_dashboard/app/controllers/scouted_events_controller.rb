@@ -7,6 +7,9 @@ class ScoutedEventsController < ApplicationController
 
   def index
     @scouted_events = @team.scouted_events
+    @seasons = @scouted_events.map(&:season).uniq.sort_by(&:year).reverse
+    @selected_season = params[:season].present? ? Season.new(params[:season].to_i) : @seasons.first
+    @scouted_events = @scouted_events.select { |event| event.season == @selected_season } if @selected_season.present?
   end
 
   def new

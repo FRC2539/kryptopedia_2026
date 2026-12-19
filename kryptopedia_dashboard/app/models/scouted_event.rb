@@ -45,7 +45,7 @@ class ScoutedEvent < ApplicationRecord
   validates :end_date, presence: true
   validate :start_date_before_end_date
   validates :code, presence: { message: "is required with TBA sync enabled" }, if: :tba_sync?
-  validates :code, uniqueness: { scope: :team_id }, format: { with: /\A[a-z]+\z/, message: "only allows lowercase letters!", allow_blank: true }
+  validates :code, uniqueness: { scope: :team_id, }, format: { with: /\A[a-z]+\z/, message: "only allows lowercase letters!" }, allow_blank: true
   validates :test, inclusion: [true, false]
   validates :tba_sync, inclusion: [true, false]
 

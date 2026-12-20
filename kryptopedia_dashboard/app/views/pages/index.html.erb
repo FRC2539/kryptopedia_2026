@@ -4,6 +4,8 @@
 <% end %>
 
 <h2>log in:</h2>
-<% @teams.each do |team| %>
-  <%= link_to team.number, team_login_path(team) %>
-<% end %>
+<div class="login-buttons">
+  <% @teams.each do |team| %>
+    <%= link_to team.number, team_login_path(team), class: "team-link", style: "background-color: #{team.colors[:primary]};" %>
+  <% end %>
+</div>

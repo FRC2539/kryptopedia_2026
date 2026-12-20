@@ -28,7 +28,7 @@ class TeamMember < ApplicationRecord
   validates :name, presence: true, length: { minimum: 2, maximum: 100 }, uniqueness: { scope: :team_id }
   validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }, uniqueness: { scope: :team_id }, allow_nil: true
   normalizes :email, with: ->(email) { email.strip.downcase.presence }
-  enum :role, [:scouter, :admin], default: :scouter
+  enum :role, %w[scouter admin], default: :scouter
 
   has_many :sessions, as: :owner, dependent: :destroy
   has_many :devices, as: :owner, dependent: :destroy
@@ -41,4 +41,16 @@ class TeamMember < ApplicationRecord
     save!
     TeamMemberMailer.verification_code_email(self).deliver_later
   end
+
+  def role_emoji
+    case role
+    when "scouter"
+      "👤"
+    when "admin"
+      "✨"
+    else
+      ""
+    end
+  end
+  
 end

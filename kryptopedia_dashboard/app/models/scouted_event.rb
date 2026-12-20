@@ -38,7 +38,7 @@ class ScoutedEvent < ApplicationRecord
   has_many :scouting_data_items, dependent: :delete_all
   has_many :matches, dependent: :destroy
   has_many :preloaded_flags, dependent: :delete_all
-  has_many :exports, class_name: "ScoutedEventExport", dependent: :destroy
+  has_many :exports, dependent: :destroy
 
   validates :name, presence: true, uniqueness: { scope: :team_id }
   validates :start_date, presence: true

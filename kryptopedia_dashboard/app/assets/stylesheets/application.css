@@ -67,3 +67,26 @@ textarea {
 .notbold {
     font-weight: normal;
 }
+
+.hidden-text {
+    width: fit-content;
+    filter: blur(6px);
+    transition: filter 0.1s ease-in-out;
+
+    &:hover {
+        filter: blur(0);
+    }
+}
+
+details {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}

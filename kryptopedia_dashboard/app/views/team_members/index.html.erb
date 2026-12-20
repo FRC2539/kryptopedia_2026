@@ -1,6 +1,8 @@
 <%= link_to "create team member", new_team_team_member_path(@team) %>
-<div>
-  <h6 class="notbold">Provide these instructions so your team members can sign up for SMS alerts:</h6>
+
+<details>
+  <summary>phone linking instructions</summary>
+  <h5 class="notbold less-margin-god">Provide these instructions so your team members can sign up for SMS alerts:</h5>
   <div class="separated-actions sms-alert-instructions">
     <p class="header"><span class="cta">Text
       <b>JOIN <%= @team.number %></b>
@@ -13,9 +15,9 @@
       MAX 35 msg/day. Msg & data rates may apply. Reply HELP for help, STOP to cancel.
       Terms of Service:
       <a href="/messages/terms" target="_blank">userexe.me/kmt</a> Privacy Policy:
-      <a href="/messages/terms" target="_blank">userexe.me/kmp</a>.
+      <a href="/messages/privacy" target="_blank">userexe.me/kmp</a>.
     </p>
   </div>
-</div>
+</details>
 
 <%= render @team_members %>

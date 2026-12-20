@@ -5,6 +5,9 @@ class ApplicationController < ActionController::Base
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
 
+  # for local disk storage URLs to work
+  include ActiveStorage::SetCurrent
+
   def current_user
     if cookies.signed[:session_auth_token].present?
       cookies.signed[:session_auth_token] = { value: cookies.signed[:session_auth_token], expires: 1.week.from_now }

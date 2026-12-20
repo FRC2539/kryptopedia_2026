@@ -159,3 +159,21 @@
         color: white;
     }
 }
+
+.less-margin-god {
+    margin: 10px 0 0 0;
+}
+
+.login-buttons {
+    margin: 5px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+
+    .team-link {
+        border-radius: 5px;
+        padding: 5px 10px;
+        color: white;
+        text-decoration: none;
+    }
+}

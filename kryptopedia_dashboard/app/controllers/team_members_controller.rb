@@ -12,6 +12,7 @@ class TeamMembersController < ApplicationController
 
   def create
     @team_member = @team.team_members.new(team_member_params)
+    @team_member.role = "scouter" unless current_user.admin?
     if @team_member.save
       redirect_to team_team_members_path(@team), notice: "Team member created successfully."
     else
@@ -25,7 +26,16 @@ class TeamMembersController < ApplicationController
 
   def update
     @team_member = @team.team_members.find_by_hashid!(params[:id])
-    if @team_member.update(team_member_params)
+    @team_member.assign_attributes(team_member_params)
+
+    if @team_member.role_changed?
+      unless current_user.admin? and current_user.id != @team_member.id
+        @team_member.errors.add(:role, "can't be changed")
+        render :edit, status: :unprocessable_entity and return
+      end
+    end
+
+    if @team_member.save
       redirect_to team_team_members_path(@team), notice: "Team member updated successfully."
     else
       render :edit, status: :unprocessable_entity
@@ -35,6 +45,6 @@ class TeamMembersController < ApplicationController
   private
 
   def team_member_params
-    params.require(:team_member).permit(:name, :email)
+    params.require(:team_member).permit(:name, :email, :role)
   end
 end

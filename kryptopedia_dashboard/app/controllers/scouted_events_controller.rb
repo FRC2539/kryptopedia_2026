@@ -102,13 +102,14 @@ class ScoutedEventsController < ApplicationController
   end
 
   def exports
-    @working_exports = ActiveJob
+    @new_export = @scouted_event.exports.new
     @exports = @scouted_event.exports.order(created_at: :desc)
   end
 
   def enqueue_export
-    exclude_comments = ActiveModel::Type::Boolean.new.cast(params[:exclude_comments]) || false
-    GenerateEventExportJob.perform_later(@scouted_event.id, exclude_comments, current_user.id)
+    @new_export = @scouted_event.exports.new(new_export_params.merge(team_member: current_user))
+    @new_export.save!
+    GenerateEventExportJob.perform_later(@new_export)
     redirect_to team_scouted_event_exports_path(@scouted_event), notice: "Export queued, check back in a little bit"
   end
 
@@ -126,4 +127,7 @@ class ScoutedEventsController < ApplicationController
     @scouted_event = @team.scouted_events.find_by_hashid!(params[:scouted_event_id])
   end
 
+  def new_export_params
+    params.require(:scouted_event_export).permit(:includes_comments, :includes_images, :includes_readme)
+  end
 end
